@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p$ be a prime and let $f:\\mathbb Z_{>0}\\to\\mathbb Z$ satisfy $f(1)=1$ and $f(pn)=f(n)$ for every $n\\ge1$. Let $g=f^{-1}$ be its Dirichlet inverse, i.e. the unique $g$ with $f*g=\\varepsilon$, where $(f*g)(n)=\\sum_{d\\mid n}f(d)g(n/d)$ and $\\varepsilon(1)=1$, $\\varepsilon(n)=0$ otherwise. Then for every $m\\ge1$ with $p\\nmid m$: $g(pm)=-g(m)$, and $g(p^rm)=0$ for every $r\\ge2$ (the case $m=1$ included).",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n/-- Lemma (support): let `p` be prime, `f(1)=1` and `f(pn)=f(n)` for every `n ≥ 1`.\nFor the Dirichlet inverse `g = f⁻¹` (encoded as any `g` with `f * g = 1 = ε`) and\n`p ∤ m`, we have `g(pm) = -g(m)` and `g(p^r m) = 0` for `r ≥ 2`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime →\n    ∀ f g : ArithmeticFunction ℤ,\n      f 1 = 1 →\n      (∀ n : ℕ, 1 ≤ n → f (p * n) = f n) →\n      f * g = 1 →\n      ∀ m : ℕ, 1 ≤ m → ¬ p ∣ m →\n        g (p * m) = - g m ∧ ∀ r : ℕ, 2 ≤ r → g (p ^ r * m) = 0\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-5b75af6e54364a6d6a38ad8050aab4ac689e889a",
+  "reading": {
+    "en": {
+      "contribution": "The proof compares the identity defining the Dirichlet inverse, namely that the convolution of the function with its inverse is the identity for convolution, at an integer and at the prime times that integer, and uses the invariance of the function under multiplying the argument by the prime to relate the sums defining the value of the inverse at the product of the prime and an integer and its value at the integer itself. Induction on the power of the prime gives the sign change for the first power and the vanishing for the second and all higher powers.",
+      "credit": "Elementary convolution proof by Haobo Ma and Wenlin Zhang. The note states that this specialization is already contained in halasz_resonator (2026), Section 3.4, Theorem 4(1), first proof paragraph.",
+      "motivation": "Insensitivity of a sequence to a prime factor is common in OEIS rank and ordinal-transform sequences. The lemma shows this forces strong structure on the Dirichlet inverse, and it is the engine behind all the multiplier identities in the note.",
+      "statement": "Let $p$ be a prime and let $f:\\mathbb Z_{>0}\\to\\mathbb Z$ satisfy $f(1)=1$ and $f(pn)=f(n)$ for every $n\\ge1$. Let $g=f^{-1}$ be its Dirichlet inverse, i.e. the unique $g$ with $f*g=\\varepsilon$, where $(f*g)(n)=\\sum_{d\\mid n}f(d)g(n/d)$ and $\\varepsilon(1)=1$, $\\varepsilon(n)=0$ otherwise. Then for every $m\\ge1$ with $p\\nmid m$: $g(pm)=-g(m)$, and $g(p^rm)=0$ for every $r\\ge2$ (the case $m=1$ included).",
+      "title": "Dirichlet inverse of a prime-insensitive function: sign rule and square vanishing"
+    },
+    "zh": {
+      "contribution": "证明在一个整数处与该素数乘以该整数处比较定义 Dirichlet 逆的恒等式(即函数与其逆的卷积等于卷积单位元),并利用函数在自变量乘以该素数时不变,联系定义该逆在素数乘以某整数处的值与在该整数处的值的和式。对素数的幂次归纳即得一次幂时的变号与二次及更高次幂时的消失。",
+      "credit": "初等卷积证明由 Haobo Ma 与 Wenlin Zhang 给出。文中指出该特例已包含于 halasz_resonator (2026) 第 3.4 节定理 4(1) 的第一段证明中。",
+      "motivation": "在 OEIS 的排名与序数变换序列中,对某个素因子不敏感的性质很常见。该引理表明这一性质会强烈约束 Dirichlet 逆的结构,是本文所有乘子恒等式的核心。",
+      "statement": "设 $p$ 为素数,$f:\\mathbb Z_{>0}\\to\\mathbb Z$ 满足 $f(1)=1$ 且对所有 $n\\ge1$ 有 $f(pn)=f(n)$。设 $g=f^{-1}$ 为其 Dirichlet 逆,即满足 $f*g=\\varepsilon$ 的唯一函数,其中 $(f*g)(n)=\\sum_{d\\mid n}f(d)g(n/d)$,$\\varepsilon(1)=1$,其余处 $\\varepsilon(n)=0$。则对每个满足 $p\\nmid m$ 的 $m\\ge1$,有 $g(pm)=-g(m)$,且对每个 $r\\ge2$ 有 $g(p^rm)=0$(包含 $m=1$)。",
+      "title": "对素数不敏感函数的 Dirichlet 逆:符号规则与平方消失"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-054204-DE6D-DirichletInverseOfAPrimeInsensitiveFunctionSignRuleAndSquareVan",
+  "review_scope": {
+    "boundary_cases": "$m=1$ is included ($g(p)=-1$, $g(p^r)=0$ for $r\\ge2$). $r=1$ is the sign rule; $r=0$ trivial and not asserted.",
+    "correspondence": {
+      "conclusion": "$g(pm)=-g(m)$ and $g(p^rm)=0$ for every $r\\geq2$.",
+      "correspondence": "The statement quantifies over every prime p, every f : ArithmeticFunction ℤ with `f 1 = 1` and `∀ n, 1 ≤ n → f (p * n) = f n`, and every g with `f * g = 1`. Since f(1)=1 makes f a unit, g is exactly the unique Dirichlet inverse, so quantifying over all such g is equivalent to the source's g=f^{-1}. The conclusion `g (p * m) = - g m ∧ ∀ r, 2 ≤ r → g (p ^ r * m) = 0` for `1 ≤ m`, `¬ p ∣ m` is exactly Lemma (support), including m=1. The hypotheses are satisfiable: f ≡ 1 on the positive integers with p = 2 works, and its inverse is μ.",
+      "definitions": "Functions are integer-valued on the positive integers; Dirichlet convolution $(f*g)(n)=\\sum_{d\\mid n}f(d)g(n/d)$, identity $\\varepsilon$ ($\\varepsilon(1)=1$, else $0$). $g=f^{-1}$ is the unique $g$ with $f*g=\\varepsilon$, which exists since $f(1)=1$. In Mathlib these are `ArithmeticFunction ℤ` (value 0 at 0), `*` is Dirichlet convolution and `1` is $\\varepsilon$.",
+      "hypotheses": "$p$ prime; $f(1)=1$; $f(pn)=f(n)$ for every $n\\geq1$; $g$ is the Dirichlet inverse of $f$; $p\\nmid m$.",
+      "reviewer": "site-review-oaaQYZgsPb6hIrwK81zWnkaZlB_yKoBkbyu0rfBvg88",
+      "scope": "Original curated target direct-488eed15299713534117a973 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $p$ be a prime and let $f:\\mathbb Z_{>0}\\to\\mathbb Z$ satisfy $f(1)=1$ and $f(pn)=f(n)$ for every $n\\ge1$. Let $g=f^{-1}$ be its Dirichlet inverse, i.e. the unique $g$ with $f*g=\\varepsilon$, where $(f*g)(n)=\\sum_{d\\mid n}f(d)g(n/d)$ and $\\varepsilon(1)=1$, $\\varepsilon(n)=0$ otherwise. Then for every $m\\ge1$ with $p\\nmid m$: $g(pm)=-g(m)$, and $g(p^rm)=0$ for every $r\\ge2$ (the case $m=1$ included)."
+    },
+    "dependencies": "Existence/uniqueness of Dirichlet inverses via recurrence; commutativity and associativity of convolution. The source credits the fixed-prime calculation in halasz_resonator (2026, Section 3.4, Theorem 4(1)) and classical formal power series (Cashwell–Everett 1959).",
+    "domains": "$p$ a prime natural number; $f,g:\\mathbb{Z}$-valued arithmetic functions; $m\\geq1$ natural with $p\\nmid m$; $r\\geq2$ natural.",
+    "nonvacuity": "The source applies the lemma to $a=\\mathrm{A322026}$ at every prime $p>3$, to $u=\\mathrm{A126760}$ at $p=2,3$, to A003602 at $p=2$ and A001511 at odd primes; e.g. the constant function $1$ with $p=2$ satisfies the hypotheses (inverse is $\\mu$).",
+    "preparer": "site-publication-5b75af6e54364a6d6a38ad8050aab4ac689e889a",
+    "reviewer": "site-review-oaaQYZgsPb6hIrwK81zWnkaZlB_yKoBkbyu0rfBvg88",
+    "source_sha256": "8a2d683ab802c51e208155a6316574e361c867e61e2abbda7a0c5980c2d18e5a",
+    "target_digest": "7656b0a0195549742503dfd17fd255c592aaf252d95611edce49801a49aca412"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 101–105",
+    "path": "README.md",
+    "prior_credit": "Elementary convolution proof by Haobo Ma and Wenlin Zhang. The note states that this specialization is already contained in halasz_resonator (2026), Section 3.4, Theorem 4(1), first proof paragraph.",
+    "revision": "5b75af6e54364a6d6a38ad8050aab4ac689e889a",
+    "sha256": "8a2d683ab802c51e208155a6316574e361c867e61e2abbda7a0c5980c2d18e5a"
+  },
+  "source_digest": "8a2d683ab802c51e208155a6316574e361c867e61e2abbda7a0c5980c2d18e5a",
+  "sources": {
+    "README.md": {
+      "sha256": "8a2d683ab802c51e208155a6316574e361c867e61e2abbda7a0c5980c2d18e5a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Lemma (support): let `p` be prime, `f(1)=1` and `f(pn)=f(n)` for every `n ≥ 1`.\nFor the Dirichlet inverse `g = f⁻¹` (encoded as any `g` with `f * g = 1 = ε`) and\n`p ∤ m`, we have `g(pm) = -g(m)` and `g(p^r m) = 0` for `r ≥ 2`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime →\n    ∀ f g : ArithmeticFunction ℤ,\n      f 1 = 1 →\n      (∀ n : ℕ, 1 ≤ n → f (p * n) = f n) →\n      f * g = 1 →\n      ∀ m : ℕ, 1 ≤ m → ¬ p ∣ m →\n        g (p * m) = - g m ∧ ∀ r : ℕ, 2 ≤ r → g (p ^ r * m) = 0\n",
+    "state": "preparing",
+    "target_digest": "7656b0a0195549742503dfd17fd255c592aaf252d95611edce49801a49aca412"
+  },
+  "target_id": "proposition"
+}
