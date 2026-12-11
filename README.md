@@ -1,3 +1,19 @@
+# Dirichlet inverse of a prime-insensitive function: sign rule and square vanishing
+
+## Original statement
+
+Let $p$ be a prime and let $f:\mathbb Z_{>0}\to\mathbb Z$ satisfy $f(1)=1$ and $f(pn)=f(n)$ for every $n\ge1$. Let $g=f^{-1}$ be its Dirichlet inverse, i.e. the unique $g$ with $f*g=\varepsilon$, where $(f*g)(n)=\sum_{d\mid n}f(d)g(n/d)$ and $\varepsilon(1)=1$, $\varepsilon(n)=0$ otherwise. Then for every $m\ge1$ with $p\nmid m$: $g(pm)=-g(m)$, and $g(p^rm)=0$ for every $r\ge2$ (the case $m=1$ included).
+
+## Source or original work
+
+The cited manuscript, version 2.
+
+## Definitions and assumptions
+
+$p$ prime; $f(1)=1$; $f(pn)=f(n)$ for every $n\geq1$; $g$ is the Dirichlet inverse of $f$; $p\nmid m$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
