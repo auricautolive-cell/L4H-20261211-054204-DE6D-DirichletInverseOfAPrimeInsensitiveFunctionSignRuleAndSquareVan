@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-054204-DE6D-DirichletInverseOfAPrimeInsensitiveFunctionSignRuleAndSquareVan",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $p$ be a prime and let $f:\\mathbb Z_{>0}\\to\\mathbb Z$ satisfy $f(1)=1$ and $f(pn)=f(n)$ for every $n\\ge1$. Let $g=f^{-1}$ be its Dirichlet inverse, i.e. the unique $g$ with $f*g=\\varepsilon$, where $(f*g)(n)=\\sum_{d\\mid n}f(d)g(n/d)$ and $\\varepsilon(1)=1$, $\\varepsilon(n)=0$ otherwise. Then for every $m\\ge1$ with $p\\nmid m$: $g(pm)=-g(m)$, and $g(p^rm)=0$ for every $r\\ge2$ (the case $m=1$ included).",
+          "title": "Dirichlet inverse of a prime-insensitive function: sign rule and square vanishing",
+          "value": "Insensitivity of a sequence to a prime factor is common in OEIS rank and ordinal-transform sequences. The lemma shows this forces strong structure on the Dirichlet inverse, and it is the engine behind all the multiplier identities in the note.\n\nThe proof compares the identity defining the Dirichlet inverse, namely that the convolution of the function with its inverse is the identity for convolution, at an integer and at the prime times that integer, and uses the invariance of the function under multiplying the argument by the prime to relate the sums defining the value of the inverse at the product of the prime and an integer and its value at the integer itself. Induction on the power of the prime gives the sign change for the first power and the vanishing for the second and all higher powers."
+        },
+        "zh": {
+          "statement": "设 $p$ 为素数,$f:\\mathbb Z_{>0}\\to\\mathbb Z$ 满足 $f(1)=1$ 且对所有 $n\\ge1$ 有 $f(pn)=f(n)$。设 $g=f^{-1}$ 为其 Dirichlet 逆,即满足 $f*g=\\varepsilon$ 的唯一函数,其中 $(f*g)(n)=\\sum_{d\\mid n}f(d)g(n/d)$,$\\varepsilon(1)=1$,其余处 $\\varepsilon(n)=0$。则对每个满足 $p\\nmid m$ 的 $m\\ge1$,有 $g(pm)=-g(m)$,且对每个 $r\\ge2$ 有 $g(p^rm)=0$(包含 $m=1$)。",
+          "title": "对素数不敏感函数的 Dirichlet 逆:符号规则与平方消失",
+          "value": "在 OEIS 的排名与序数变换序列中,对某个素因子不敏感的性质很常见。该引理表明这一性质会强烈约束 Dirichlet 逆的结构,是本文所有乘子恒等式的核心。\n\n证明在一个整数处与该素数乘以该整数处比较定义 Dirichlet 逆的恒等式(即函数与其逆的卷积等于卷积单位元),并利用函数在自变量乘以该素数时不变,联系定义该逆在素数乘以某整数处的值与在该整数处的值的和式。对素数的幂次归纳即得一次幂时的变号与二次及更高次幂时的消失。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 101–105",
+        "path": "README.md",
+        "prior_credit": "Elementary convolution proof by Haobo Ma and Wenlin Zhang. The note states that this specialization is already contained in halasz_resonator (2026), Section 3.4, Theorem 4(1), first proof paragraph.",
+        "revision": "5b75af6e54364a6d6a38ad8050aab4ac689e889a",
+        "sha256": "8a2d683ab802c51e208155a6316574e361c867e61e2abbda7a0c5980c2d18e5a"
+      },
+      "state": "preparing",
+      "target_digest": "7656b0a0195549742503dfd17fd255c592aaf252d95611edce49801a49aca412"
+    }
+  }
 }
